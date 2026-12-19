@@ -1,0 +1,29 @@
+name: Java Servlet Compilation CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  compile-java:
+    name: Compile Servlets & JavaBeans (JDK 11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Download Java Servlet API 4.0.1
+        run: |
+          mkdir -p /tmp/scc-libs /tmp/scc-classes
+          curl -fsSL https://repo1.maven.org/maven2/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar \
+            -o /tmp/scc-libs/javax.servlet-api-4.0.1.jar
+      - name: Compile all 32 Java source files
+        run: |
+          find src/java -name "*.java" > /tmp/sources.txt
+          echo "Compiling $(wc -l < /tmp/sources.txt) Java files..."
+          javac -encoding UTF-8 -cp "jbcrypt-0.4.jar:/tmp/scc-libs/javax.servlet-api-4.0.1.jar" -d /tmp/scc-classes @/tmp/sources.txt
+          echo "Compilation succeeded cleanly."
