@@ -128,3 +128,10 @@ erDiagram
 ## Automated Verification
 
 Every push runs [`.github/workflows/java-build.yml`](.github/workflows/java-build.yml) to compile all 32 servlet and JavaBean source files cleanly under **JDK 11** against `javax.servlet-api-4.0.1` and `jbcrypt-0.4.jar`.
+
+---
+
+## License
+
+**All Rights Reserved.** This repository is a public portfolio fork of a UiTM CSC584 team project whose upstream repository carries no open-source license; all contributions remain under their respective authors' copyright.
+
