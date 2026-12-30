@@ -7,6 +7,23 @@
 
 A multi-role **Java EE web application** (Servlets, JSP, JDBC, Apache Derby, and `jBCrypt`) built for **CSC584 Enterprise Programming (UiTM)** to coordinate elderly care operations — managing seniors, guardians, caretakers, daily activity schedules, and medical vitals/BMI history.
 
+## Application Screenshots
+
+*Captured from the running Java EE application (`User Manual (1).pdf`):*
+
+| Medical Report Vitals & BMI History | Activity Schedule Management |
+| :---: | :---: |
+| ![Senior Care Medical Report History](docs/screenshots/medical-report-history.png) | ![Senior Care Manage Activities](docs/screenshots/manage-activities.png) |
+
+<details>
+<summary>View Login & Medical Report Entry screenshots</summary>
+
+| Role-Based Login (Admin / Caretaker) | Daily Medical Vitals Entry |
+| :---: | :---: |
+| ![Senior Care Login](docs/screenshots/login.png) | ![Senior Care Fill Medical Report](docs/screenshots/fill-medical-report.png) |
+
+</details>
+
 ---
 
 ## Team Context & My Contributions
